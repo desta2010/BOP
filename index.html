@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сергей Пашовкин — ВОР! 👀</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Comic+Neue:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: linear-gradient(45deg, #ff0000, #ff8800, #ffff00, #00ff00, #0000ff, #ff00ff);
+            background-size: 400% 400%;
+            animation: rainbow 10s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        body::before {
+            content: '🔍 ВОР 🔍 ВОР 🔍 ВОР 🔍';
+            position: fixed;
+            top: 10px;
+            left: 0;
+            width: 100%;
+            font-size: 40px;
+            color: rgba(255, 255, 255, 0.3);
+            font-weight: bold;
+            text-align: center;
+            pointer-events: none;
+            z-index: 1;
+            animation: text-scroll 10s linear infinite;
+            white-space: nowrap;
+        }
+        
+        @keyframes text-scroll {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Шапка с фото преступника */
+        .criminal-header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 60px 60px 30px 30px;
+            border: 5px dashed black;
+            transform: rotate(-1deg);
+            box-shadow: 20px 20px 0 black;
+        }
+        
+        h1 {
+            font-family: 'Rubik Glitch', cursive;
+            font-size: 5rem;
+            color: #ff0000;
+            text-shadow: 5px 5px 0 #0000ff, 10px 10px 0 #00ff00;
+            margin-bottom: 20px;
+            letter-spacing: 10px;
+        }
+        
+        .subtitle {
+            font-size: 2rem;
+            background: black;
+            color: white;
+            padding: 15px;
+            border-radius: 100px;
+            margin: 20px 0;
+        }
+        
+        .photo-frame {
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+            border: 10px solid white;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 0 0 10px black, 0 0 0 20px red, 0 0 0 30px yellow;
+            transform: rotate(5deg);
+            animation: spin 4s infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .wanted {
+            font-size: 3rem;
+            font-weight: bold;
+            color: yellow;
+            background: red;
+            padding: 10px 30px;
+            border-radius: 20px;
+            transform: rotate(-2deg);
+            border: 5px solid black;
+        }
+        
+        /* Сетка обвинителей */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        /* Карточка свидетеля */
+        .witness-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 5px solid black;
+            border-radius: 50px 50px 30px 30px;
+            padding: 25px;
+            text-align: center;
+            transform: rotate(var(--rot, 0deg));
+            box-shadow: 15px 15px 0 rgba(0, 0, 0, 0.5);
+            transition: all 0.3s;
+        }
+        
+        .witness-card:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 20px 20px 0 black;
+        }
+        
+        .witness-card:nth-child(1) { --rot: -2deg; }
+        .witness-card:nth-child(2) { --rot: 3deg; }
+        .witness-card:nth-child(3) { --rot: -1deg; }
+        
+        .witness-icon {
+            font-size: 5rem;
+            margin-bottom: 10px;
+        }
+        
+        .witness-name {
+            font-size: 2rem;
+            font-weight: bold;
+            background: yellow;
+            padding: 10px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            border: 3px solid black;
+        }
+        
+        .accusation-box {
+            background: #ffcccc;
+            border: 4px dotted red;
+            border-radius: 30px;
+            padding: 25px;
+            margin: 20px 0;
+            font-size: 1.4rem;
+            line-height: 1.6;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .accusation-box:hover {
+            background: #ff9999;
+            transform: scale(0.98);
+        }
+        
+        .accusation-text {
+            font-weight: bold;
+            color: #660000;
+        }
+        
+        .more-btn {
+            background: black;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            width: 100%;
+            transition: 0.3s;
+            border: 3px solid white;
+        }
+        
+        .more-btn:hover {
+            background: red;
+            transform: scale(1.1);
+        }
+        
+        /* Приговор */
+        .verdict {
+            background: black;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-radius: 100px;
+            font-size: 2rem;
+            font-weight: bold;
+            border: 5px solid red;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { border-color: red; }
+            50% { border-color: yellow; }
+        }
+        
+        .evidence {
+            font-size: 1.2rem;
+            color: #ffcccc;
+            margin-top: 10px;
+        }
+        
+        /* Кнопка сброса */
+        .reset-btn {
+            background: #00ff00;
+            color: black;
+            border: 5px solid black;
+            padding: 20px 40px;
+            font-size: 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 30px auto;
+            display: block;
+            font-weight: bold;
+        }
+        
+        .reset-btn:hover {
+            background: #ff00ff;
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+            font-size: 1.5rem;
+            text-shadow: 2px 2px 0 black;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка с фото преступника -->
+        <div class="criminal-header">
+            <h1>🚨 СЕРГЕЙ ПАШОВКИН 🚨</h1>
+            <div class="wanted">РАЗЫСКИВАЕТСЯ!</div>
+            <div class="photo-frame">
+                <img src="https://cdn.globalsportsystems.org/portraits/2021/2009/md/62704b8ba34bb.webp" alt="Сергей - преступник">
+            </div>
+            <div class="subtitle">ОСОБО ОПАСЕН! НЕ ПОДХОДИТЕ!</div>
+        </div>
+        
+        <!-- Сетка обвинителей -->
+        <div class="grid">
+            <!-- Бабки -->
+            <div class="witness-card">
+                <div class="witness-icon">👵👵👵</div>
+                <div class="witness-name">БАБКИ У ПОДЪЕЗДА</div>
+                <div class="accusation-box" id="babkiAccusation">
+                    <div class="accusation-text" id="babkiText">Нажми, чтобы узнать!</div>
+                </div>
+                <button class="more-btn" onclick="nextAccusation('babki')">ЕЩЁ ОБВИНЕНИЕ, БАБКИ!</button>
+            </div>
+            
+            <!-- Мужики -->
+            <div class="witness-card">
+                <div class="witness-icon">👨👨👨</div>
+                <div class="witness-name">МУЖИКИ В ГАРАЖАХ</div>
+                <div class="accusation-box" id="menAccusation">
+                    <div class="accusation-text" id="menText">Тыкай сюда!</div>
+                </div>
+                <button class="more-btn" onclick="nextAccusation('men')">ЧТО ЕЩЁ УКРАЛ?</button>
+            </div>
+            
+            <!-- Дети -->
+            <div class="witness-card">
+                <div class="witness-icon">🧒🧒🧒</div>
+                <div class="witness-name">ДЕТИ ИЗ ПЕСОЧНИЦЫ</div>
+                <div class="accusation-box" id="kidsAccusation">
+                    <div class="accusation-text" id="kidsText">Жми, дядя!</div>
+                </div>
+                <button class="more-btn" onclick="nextAccusation('kids')">ЧТО ЕЩЁ СТЫРИЛ?</button>
+            </div>
+        </div>
+        
+        <!-- Приговор -->
+        <div class="verdict" id="verdict">
+            ⚖️ ПРИГОВОР: ПОЖИЗНЕННОЕ ⚖️
+            <div class="evidence" id="totalAccusations">Улик: 0</div>
+        </div>
+        
+        <!-- Кнопка сброса -->
+        <button class="reset-btn" onclick="resetAll()">🔄 ОПРАВДАТЬ (НЕЛЬЗЯ!)</button>
+        
+        <footer>
+            Если увидите Сергея - сразу тыкайте пальцем и кричите "ВОР!"
+        </footer>
+    </div>
+
+    <script>
+        // База смешных обвинений
+        const accusations = {
+            babki: [
+                "Украл у меня сумку с какашкой! Я для собачки собирала, а он утащил! 😱",
+                "Он спёр мои вставные челюсти! Теперь суп хлебать нечем! 👵",
+                "Утащил батон колбасы из авоськи, пока я в автобус заходила! 🥖",
+                "Украл мой бидон с молоком и козу заодно! Коза вернулась, бидона нет! 🐐",
+                "Спёр все огурцы с балкона! Я на зиму солила, а он... Плачу! 🥒",
+                "Украл мои очки! Теперь я его с другим дедом путаю! 👓",
+                "Утащил мешок картошки из подвала! Чисти теперь, Серёжа! 🥔",
+                "Спёр мой самогонный аппарат! Совесть имей! 🥃"
+            ],
+            men: [
+                "Украл у меня гайку от Жигулей! Теперь колесо отваливается! 🔩",
+                "Утащил ящик пива из гаража! Ну как так можно?! 🍺",
+                "Спёр мой домкрат и оставил записку 'Спасибо, сосед!' 🤬",
+                "Украл шашлык с мангала, пока я за солью ходил! 🍖",
+                "Утащил мои зимние шины и на лето переобулся! Бессовестный! 🚗",
+                "Спёр гантели! Теперь качаться нечем! 💪",
+                "Украл мой чемодан с инструментами! Дрель верни! 🔧",
+                "Утащил запаску из багажника! Подложил вместо неё арбуз! 🍉"
+            ],
+            kids: [
+                "Украл у меня формочку для куличей! Теперь пасха не получается! 🏖️",
+                "Спёр мой совок из песочницы! Я плакал три дня! 🥺",
+                "Утащил у девочки косички! Отрезал и убежал! 👧",
+                "Украл мой мяч и сказал, что это ему Дед Мороз подарил! ⚽",
+                "Спёр мою скакалку! Теперь прыгать не на чем! 🏃",
+                "Украл мороженое у малыша! Ты что, Серёжа, совсем? 🍦",
+                "Утащил мой самокат и уехал в закат! Романтик, блин! 🛴",
+                "Спёр мой сладкий ватный тапок! Собака не виновата, это Серёжа! 🥿"
+            ]
+        };
+
+        // Счётчики
+        let counts = {
+            babki: 0,
+            men: 0,
+            kids: 0
+        };
+
+        let totalAccusations = 0;
+
+        // Показать следующее обвинение
+        function nextAccusation(group) {
+            const accusationArray = accusations[group];
+            const textElement = document.getElementById(group + 'Text');
+            const box = document.getElementById(group + 'Accusation');
+            
+            // Берём случайное обвинение
+            const randomIndex = Math.floor(Math.random() * accusationArray.length);
+            const newAccusation = accusationArray[randomIndex];
+            
+            // Обновляем текст с анимацией
+            box.style.opacity = '0.5';
+            setTimeout(() => {
+                textElement.innerHTML = newAccusation;
+                box.style.opacity = '1';
+            }, 200);
+            
+            // Увеличиваем счётчик
+            counts[group]++;
+            totalAccusations++;
+            
+            // Обновляем приговор
+            updateVerdict();
+            
+            // Трясём карточку
+            box.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                box.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        // Обновить приговор
+        function updateVerdict() {
+            const verdictDiv = document.getElementById('verdict');
+            const totalSpan = document.getElementById('totalAccusations');
+            
+            let verdictText = '';
+            if (totalAccusations < 5) {
+                verdictText = '⚖️ УСЛОВНО (ПОКА) ⚖️';
+            } else if (totalAccusations < 10) {
+                verdictText = '⚖️ 10 ЛЕТ СТРОГОГО РЕЖИМА ⚖️';
+            } else if (totalAccusations < 15) {
+                verdictText = '⚖️ ПОЖИЗНЕННОЕ! ⚖️';
+            } else {
+                verdictText = '⚖️ КАЗНИТЬ НЕЛЬЗЯ ПОМИЛОВАТЬ! РЕШАЙТЕ САМИ ⚖️';
+            }
+            
+            verdictDiv.innerHTML = verdictText + '<br><span class="evidence">Улик: ' + totalAccusations + '</span>';
+        }
+
+        // Сбросить всё (но кнопка делает наоборот)
+        function resetAll() {
+            // Добавляем ещё обвинений
+            for (let i = 0; i < 3; i++) {
+                nextAccusation('babki');
+                nextAccusation('men');
+                nextAccusation('kids');
+            }
+            
+            // Трясём всё
+            document.body.style.transform = 'rotate(2deg)';
+            setTimeout(() => {
+                document.body.style.transform = 'rotate(-2deg)';
+            }, 200);
+            setTimeout(() => {
+                document.body.style.transform = 'rotate(0deg)';
+            }, 400);
+            
+            alert('НЕЛЬЗЯ ОПРАВДАТЬ! ДОБАВЛЕНЫ НОВЫЕ УЛИКИ!');
+        }
+
+        // Добавляем клик по коробкам
+        document.getElementById('babkiAccusation').addEventListener('click', () => nextAccusation('babki'));
+        document.getElementById('menAccusation').addEventListener('click', () => nextAccusation('men'));
+        document.getElementById('kidsAccusation').addEventListener('click', () => nextAccusation('kids'));
+
+        // Инициализация
+        window.onload = function() {
+            // Показываем по первому обвинению
+            document.getElementById('babkiText').innerHTML = accusations.babki[0];
+            document.getElementById('menText').innerHTML = accusations.men[0];
+            document.getElementById('kidsText').innerHTML = accusations.kids[0];
+            
+            counts.babki = 1;
+            counts.men = 1;
+            counts.kids = 1;
+            totalAccusations = 3;
+            updateVerdict();
+        };
+    </script>
+</body>
+</html>
